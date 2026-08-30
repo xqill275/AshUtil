@@ -1,5 +1,6 @@
 #pragma once
 #include "ArgParse.h"
+#include "FileParse.h"
 namespace AU {
     
     enum MessageType {

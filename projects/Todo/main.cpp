@@ -1,11 +1,25 @@
 #include <iostream>
+#include <sstream>  
 #include <AshUtil/Ashutil.h>
+
+struct Task {
+    std::string name;
+    bool isDone;
+};
 
 void ViewTodo() {
     std::cout << "View TODO!\n";
 }
-void AddTask() {
-    std::cout << "Add TODO!\n";
+void AddTask(const std::string &taskName, AU::FileParse &FP) {
+    std::ostringstream ss;
+    Task newTask;
+    newTask.name = taskName;
+    newTask.isDone = false;
+    ss << newTask.name << " - " << newTask.isDone << "\n";
+    std::string tempString = ss.str();
+    FP.Write(tempString);
+    AU::logMessage("ADDED NEW TASK TO TODO LIST", AU::MessageType::Succsess);
+
 }
 void DoneTask() {
     std::cout << "Done TODO!\n";
@@ -30,10 +44,11 @@ int main(int argc, char *argv[]) {
     std::map<char, AU::AshType> results = AP.getResults();
     std::string AddFlag = std::get<std::string>(results.at('a'));
     std::string DoneFlag = std::get<std::string>(results.at('d'));
+    AU::FileParse FP("./projects/Todo/Data/save.file");
     if (AddFlag.empty() && DoneFlag.empty()) {
         ViewTodo();
     } else if (!AddFlag.empty() && DoneFlag.empty()) {
-        AddTask();
+        AddTask(AddFlag,FP);
     } else if (AddFlag.empty() && !DoneFlag.empty()) {
         DoneTask();
     }

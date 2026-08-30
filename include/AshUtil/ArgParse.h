@@ -27,7 +27,5 @@ namespace AU {
         std::map<char, AU::AshType> returnMap;
         std::vector<char> boolFlags;
         std::vector<char> fileFlags;
-
-
     };
 }

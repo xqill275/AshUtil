@@ -15,6 +15,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(AshUtil
     src/ArgParse.cpp
+    src/FileParse.cpp
 )
 
 target_include_directories(AshUtil
