@@ -21,7 +21,7 @@ std::vector<SearchResults> findWord(const std::string& word, const std::string& 
     std::vector<SearchResults> lineVector;
     size_t lineCount = 0;
     if (!file.is_open()) {
-        AU::logMessage("ERROR: FAILED TO OPEN FILE", AU::MessageType::Error);
+        AU::LogMessage("ERROR: FAILED TO OPEN FILE", AU::MessageType::Error);
         exit(-1);
     }
     while (getline (file, lineString)) {
@@ -48,18 +48,18 @@ int main(int argc, char *argv[]) {
 
     AU::ArgParse AP(argc, argv, "w:{}f:{}");
     AP.Parse();
-    std::map<char, AU::AshType> results = AP.getResults();
+    std::map<char, AU::AshType> results = AP.GetResults();
     std::string word = std::get<std::string>(results.at('w'));
     std::string filePath = std::get<std::string>(results.at('f'));
     std::cout << word << " " << filePath << "\n";
     if (word.empty() || filePath.empty()) {
-        AU::logMessage("ERROR: BOTH OR EITHER -w or -f are empty", AU::MessageType::Error);
+        AU::LogMessage("ERROR: BOTH OR EITHER -w or -f are empty", AU::MessageType::Error);
         exit(-1);
     }
 
     std::vector<SearchResults> foundLines = findWord(word, filePath);
     if (foundLines.empty()) {
-        AU::logMessage("DID NOT FIND TARGET WORD IN FILE", AU::MessageType::Normal);
+        AU::LogMessage("DID NOT FIND TARGET WORD IN FILE", AU::MessageType::Normal);
     } else {
         for (SearchResults line : foundLines) {
             std::cout << "[" << line.lineNumber << "] " << line.line << "\n";

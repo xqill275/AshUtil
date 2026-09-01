@@ -18,7 +18,7 @@ void AddTask(const std::string &taskName, AU::FileParse &FP) {
     ss << newTask.name << " - " << newTask.isDone << "\n";
     std::string tempString = ss.str();
     FP.Write(tempString);
-    AU::logMessage("ADDED NEW TASK TO TODO LIST", AU::MessageType::Succsess);
+    AU::LogMessage("ADDED NEW TASK TO TODO LIST", AU::MessageType::Success);
 
 }
 void DoneTask() {
@@ -41,7 +41,7 @@ int main(int argc, char *argv[]) {
     }
     AU::ArgParse AP(argc, argv, "a:{}d:{}");
     AP.Parse();
-    std::map<char, AU::AshType> results = AP.getResults();
+    std::map<char, AU::AshType> results = AP.GetResults();
     std::string AddFlag = std::get<std::string>(results.at('a'));
     std::string DoneFlag = std::get<std::string>(results.at('d'));
     AU::FileParse FP("./projects/Todo/Data/save.file");
