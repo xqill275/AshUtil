@@ -30,6 +30,6 @@ int main(int argc, char *argv[]) {
     std::string name = "ASHLEY";
     std::stringstream test;
     test << "Hello" << " " << name << " you are " << age;
-    AU::CoutWithForegroundColor(test, AU::Colours::Magenta);
+    AU::CoutWithForegroundColour(test, AU::Colours::Magenta);
     return 0;
 }

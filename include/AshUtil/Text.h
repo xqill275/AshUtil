@@ -35,10 +35,10 @@ namespace AU {
             case Colours::White:   return {37, 47};
             case Colours::Default: return {39, 49};
         }
-        return {39, 49}; // unreachable, satisfies -Wreturn-type
+        return {39, 49};
     }
 
-    inline void CoutWithForegroundColor(const std::stringstream &message, Colours colour) {
+    inline void CoutWithForegroundColour(const std::stringstream &message, Colours colour) {
         ColourCode code = GetColourCodes(colour);
         std::cout << "\033[" << code.foreground << "m" << message.str() << "\033[0m\n";
     }
